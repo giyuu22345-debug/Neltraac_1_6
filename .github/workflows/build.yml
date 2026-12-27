@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Giai nen va build
+        run: |
+          unzip -o "$(ls NeltraAC*.zip | sort -V | tail -1)"
+          mvn -B -f NeltraAC/pom.xml package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NeltraAC-jar
+          path: NeltraAC/target/*.jar
